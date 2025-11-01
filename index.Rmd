@@ -1,0 +1,331 @@
+---
+title: "Tugas 2 Dataviz"
+author: "Windy Duan Pasaribu-Institut Teknologi Statistika dan Bisnis Muhammadiyah"
+date: "r Sys.Date()"
+output: 
+  html_document:
+    theme: flatly
+    higlight: zenburn
+    toc: true
+    toc_float:
+      collapsed: true
+    df_print: paged
+---
+
+```{=html}
+<style>
+body{
+text-align: justify}
+</style>
+```
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Pendahuluan
+
+Pada penugasan ini saya diberikan sebuah data yaitu **"Indeks Kebahagiaan Menurut Provinsi"** yang kemudian akan saya jelaskan dalam bentuk grafik dan menggunakan fungsi ggplot2. Berikut adalah tabel yang berisi beberapa data nya:
+
+```{r load_data_pendahuluan, echo=FALSE}
+library(readxl)
+library(ggplot2)
+data_kebahagiaan <- read_excel("data kebahagiaan.xlsx", sheet = "Sheet1")
+head(data_kebahagiaan) 
+```
+
+# 1. Penjelasan Utama
+
+Pada tabel data tersebut akan saya perjelas dengan menggunakan grafik titik (geom_point()),grafik batang (geom_bar()), dan grafik garis (`geom_line()`). Pada setiap grafik akan diberikan sebuah judul, label sumbu, dan legenda yang informatif dengan menggunakan fungsi labs(). Kemudian akan ditambahkan juga warna, bentuk dan ukuran visual yang menggunakan fungsi scale_fill_gradient(). Dan dibawah grafik akan saya beri sebuah penjelasan tentang data grafik tersebut.
+
+## 1.1 Grafik Titik (geom_Point())
+
+```{r echo=FALSE}
+library(readxl)
+library(ggplot2)
+ggplot(data = data_kebahagiaan, mapping = aes(x = Provinsi, y = `Rank 2017`)) + 
+  
+  geom_point(size = 3, color = "#00FFFF") +
+  labs(
+    title = "Indeks Kebahagiaan Berdasarkan Rank 2017",
+    subtitle = "Diurutkan sesuai Abjad (A-Z)",
+    x = "Provinsi",
+    y = "Rank Kebahagiaan 2017"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1, size = 8),
+    axis.title = element_text(face = "bold")
+  )
+```
+
+Grafik titik berikut menampilkan *Peringkat (Rank) Indeks Kebahagiaan Provinsi di Indonesia tahun 2017. Pada grafik ini, **sumbu Y* menunjukkan posisi peringkat kebahagiaan masing-masing provinsi, sedangkan *sumbu X* menampilkan nama provinsi yang diurutkan secara alfabetis. Visualisasi ini memudahkan dalam *melihat pola sebaran peringkat, termasuk **kelompok provinsi dengan peringkat serupa* serta *nilai-nilai ekstrem (outliers)*.
+
+Provinsi dengan titik yang *berada di bagian bawah grafik* (memiliki nilai peringkat kecil) seperti *Kalimantan Timur, Maluku, dan Maluku Utara (peringkat 1–4)* menunjukkan tingkat kebahagiaan yang relatif tinggi. Sebaliknya, titik yang *terletak di bagian atas grafik* (peringkat besar) seperti *Lampung, Papua, dan Sumatra Utara (peringkat 32–34)* menunjukkan daerah dengan tingkat kebahagiaan yang lebih rendah. Hal ini menggambarkan adanya *perbedaan cukup jelas antara provinsi yang paling bahagia dan yang paling kurang bahagia* pada tahun 2017.
+
+
+```{r echo=FALSE}
+library(readxl)
+library(ggplot2)
+ggplot(data = data_kebahagiaan, mapping = aes(x = Provinsi, y = `Rank 2021`)) + 
+  
+  geom_point(size = 3, color = "#33544c") +
+  labs(
+    title = "Indeks Kebahagiaan Berdasarkan Rank 2021",
+    subtitle = "Diurutkan sesuai Abjad (A-Z)",
+    x = "Provinsi",
+    y = "Rank Kebahagiaan 2021"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1, size = 8),
+    axis.title = element_text(face = "bold")
+  )
+```
+
+Grafik titik berikut menggambarkan *Peringkat (Rank) Indeks Kebahagiaan Provinsi di Indonesia tahun 2021*. Melalui grafik ini, dapat terlihat posisi masing-masing provinsi berdasarkan tingkat kebahagiaan yang mereka capai.
+
+Beberapa provinsi seperti *Maluku Utara, Kalimantan Utara, dan Jambi* menempati posisi *terbaik, yang berarti memiliki **tingkat kebahagiaan yang tinggi* dibandingkan provinsi lainnya pada tahun 2021. Sebaliknya, provinsi seperti *Banten, Bengkulu, dan Papua* berada pada posisi *terendah, menunjukkan bahwa tingkat kebahagiaan masyarakat di wilayah tersebut masih tergolong **rendah* pada tahun yang sama.
+
+Grafik ini membantu memberikan gambaran umum mengenai *disparitas tingkat kebahagiaan antarprovinsi, serta menunjukkan provinsi-provinsi yang menjadi **puncak maupun dasar peringkat* dalam indeks kebahagiaan nasional tahun 2021.
+
+
+```{r solid_dot_plots, echo=FALSE, message=FALSE, warning=FALSE, fig.width=14, fig.height=8}
+library(patchwork) 
+
+#p2017 = Point data rank 2017
+p2017 <- ggplot(data = data_kebahagiaan, mapping = aes(x = Provinsi, y = `Rank 2017`)) + 
+  geom_point(size = 3, color = "#33544c" ) + 
+   labs(
+    title = "Indeks Kebahagiaan Berdasarkan Rank 2017",
+    x = "Provinsi", 
+    y = "Peringkat (Rank)"
+  ) +
+  theme_minimal() + 
+    theme(
+    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1, size = 8),
+    axis.title = element_text(face = "bold")
+  )
+
+
+#p2021 = Point data rank 2021
+p2021 <- ggplot(data = data_kebahagiaan, mapping = aes(x = Provinsi, y = `Rank 2021`)) + 
+  geom_point(size = 3, color = "#33544c" ) + 
+  labs(
+    title = "Indeks Kebahagiaan Berdasarkan Rank 2021",
+    x = "",
+    y = ""
+  ) +
+  
+  theme_minimal() + 
+   theme(
+    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1, size = 8),
+    axis.title = element_text(face = "bold")
+  )
+
+
+p2017 + p2021
+```
+
+2 Grafik titik diatas menunjukkan sebuah *perbedaan* antara *Peringkat (Rank) tahun 2017* dengan *Peringkat (Rank) tahun 2021. hasil kesimpulan akan dijelaskan pada *Kesimpulan.
+
+## 1.2 Grafik Bar (geom_bar())
+
+```{r echo=FALSE}
+library(readxl)
+library(ggplot2)
+ggplot(data = data_kebahagiaan, mapping = aes(x = Provinsi, y = `Rank 2017`,fill = `Rank 2017`)) + 
+  
+  geom_bar(stat = "identity", color = "white") +
+  scale_fill_gradient(low = "#c7e8b9", high = "#2b7f00")+ 
+  
+  labs(
+    title = "Indeks Kebahagiaan Berdasarkan Rank 2017",
+    subtitle = "Diurutkan sesuai Abjad (A-Z)",
+    x = "Provinsi",
+    y = "Rank 2017",
+    fill = "Rank"
+  ) +
+  
+  theme_minimal() + 
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, size = 8),
+        axis.title = element_text(face = "bold")
+        )
+```
+
+Grafik batang di atas menampilkan *peringkat Indeks Kebahagiaan Provinsi di Indonesia tahun 2017. Tujuan dari grafik ini adalah untuk menunjukkan **perbandingan posisi peringkat kebahagiaan antarprovinsi*, bukan untuk membandingkan nilai skor kebahagiaan secara langsung.
+
+Batang yang *lebih pendek (peringkat kecil)* menandakan bahwa provinsi tersebut *memiliki tingkat kebahagiaan yang lebih tinggi* atau berada di posisi atas dalam peringkat nasional.
+Sebaliknya, batang yang *lebih panjang (peringkat besar)* menunjukkan bahwa provinsi tersebut *memiliki tingkat kebahagiaan yang lebih rendah* atau berada di posisi bawah dalam daftar peringkat.
+
+Dari hasil yang terlihat, beberapa provinsi seperti *Kalimantan Timur, Maluku, dan Maluku Utara* menempati posisi yang cukup baik karena memiliki batang yang lebih pendek, menandakan peringkat kebahagiaan yang tinggi pada tahun 2017.
+Sementara itu, provinsi seperti *Lampung, Papua, dan Sumatra Utara* tampak memiliki batang yang lebih panjang, menunjukkan bahwa tingkat kebahagiaan masyarakat di provinsi tersebut berada pada peringkat yang lebih rendah di tahun yang sama.
+
+
+```{r echo=FALSE}
+library(readxl)
+library(ggplot2)
+ggplot(data = data_kebahagiaan, mapping = aes(x = Provinsi, y = `Rank 2021`,fill = `Rank 2021`)) + 
+  
+  geom_bar(stat = "identity", color = "white") +
+  scale_fill_gradient(low = "#c7e8b9", high = "#2b7f00")+ 
+  
+  labs(
+    title = "Indeks Kebahagiaan Berdasarkan Rank 2021",
+    subtitle = "Diurutkan sesuai Abjad (A-Z)",
+    x = "Provinsi",
+    y = "Rank 2021",
+    fill = "Rank"
+  ) +
+  
+  theme_minimal() + 
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, size = 8),
+        axis.title = element_text(face = "bold")
+        )
+```
+
+Grafik batang di atas memperlihatkan *Peringkat (Rank) Indeks Kebahagiaan Provinsi di Indonesia tahun 2021. Berdasarkan grafik tersebut, tampak bahwa beberapa provinsi seperti **Maluku Utara, Kalimantan Utara, dan Jambi* menempati posisi *teratas, yang menunjukkan bahwa ketiga provinsi tersebut memiliki **tingkat kebahagiaan yang lebih tinggi* dibandingkan provinsi lainnya pada tahun 2021.
+
+Sementara itu, provinsi seperti *Banten, Bengkulu, dan Papua* berada di *peringkat bawah, yang mengindikasikan bahwa wilayah-wilayah tersebut memiliki **tingkat kebahagiaan yang relatif rendah. Dengan demikian, grafik ini memberikan gambaran yang jelas mengenai **perbedaan tingkat kebahagiaan antarprovinsi di Indonesia* pada tahun 2021.
+
+
+```{r combined_bar_charts, echo=TRUE, message=FALSE, warning=FALSE, fig.width=14, fig.height=6, echo=FALSE}
+library(patchwork) 
+#b2017 = Bar data rank 2017
+b2017 <- ggplot(data = data_kebahagiaan, mapping = aes(x = Provinsi, y = `Rank 2017`, fill = `Rank 2017`)) + 
+  geom_bar(stat = "identity", color = "white") +
+   scale_fill_gradient(low = "#c7e8b9", high = "#2b7f00") + 
+  
+  labs(
+    title = "Rank Kebahagiaan 2017",
+    x = "", 
+    y = "Rank (Peringkat)",
+    fill = "Rank"
+  ) +
+  
+  theme_minimal() + 
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, size = 8), 
+        legend.position = "none") 
+
+
+#b2021 = Bar data rank 2021
+b2021 <- ggplot(data = data_kebahagiaan, mapping = aes(x = Provinsi, y = `Rank 2021`, fill = `Rank 2021`)) + 
+  
+  geom_bar(stat = "identity", color = "white") +
+  scale_fill_gradient(low = "#c7e8b9", high = "#2b7f00") + 
+  
+  labs(
+    title = "Rank Kebahagiaan 2021",
+    x = "Provinsi",
+    y = "",
+    fill = "Rank"
+  ) +
+  
+  theme_minimal() + 
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, size = 7))
+
+b2017 + b2021
+```
+
+2 Grafik bar chart diatas menunjukkan sebuah *perbedaan* antara *Peringkat (Rank) tahun 2017* dengan *Peringkat (Rank) tahun 2021. hasil kesimpulan akan dijelaskan pada *Kesimpulan.
+
+## 1.3 Grafik garis (geom_line())
+
+```{r echo=FALSE}
+ggplot(data_kebahagiaan, aes(x = Provinsi, y = `Rank 2017`, group = 1)) +
+  geom_line(size = 1.2, color = "#c0c4b4") +       
+  geom_point(size = 3, color = "#33544c") +         
+  labs(
+    title = "Indeks Kebahagiaan Berdasarkan Rank 2017",
+    subtitle = "Diurutkan sesuai Abjad (A-Z)",
+    x = "Provinsi",
+    y = "Rank Kebahagiaan 2017"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1, size = 8),
+    axis.title = element_text(face = "bold")
+  )
+```
+
+
+Grafik garis di atas menampilkan *Peringkat (Rank) Indeks Kebahagiaan Provinsi di Indonesia tahun 2017. Melalui grafik ini dapat terlihat adanya **perbedaan yang cukup mencolok* antara provinsi dengan peringkat tinggi dan provinsi dengan peringkat rendah di sepanjang data.
+
+Bagian garis yang *menurun tajam, seperti pada provinsi **Maluku Utara, Kalimantan Utara, dan Jambi, menunjukkan bahwa ketiga provinsi tersebut berada pada **posisi terbaik* dengan tingkat kebahagiaan yang tinggi. Sebaliknya, *kenaikan garis yang signifikan* pada provinsi *Lampung, Papua, dan Sumatra Utara* mengindikasikan bahwa wilayah-wilayah tersebut memiliki *peringkat kebahagiaan yang lebih rendah* pada tahun 2017.
+
+Secara keseluruhan, grafik ini memperlihatkan *kontras yang jelas antara provinsi paling bahagia dan yang paling kurang bahagia*, mencerminkan variasi kesejahteraan masyarakat di berbagai wilayah Indonesia.
+
+
+```{r echo=FALSE}
+ggplot(data_kebahagiaan, aes(x = Provinsi, y = `Rank 2021`, group = 1)) +
+  geom_line(size = 1.2, color = "#c0c4b4") +       
+  geom_point(size = 3, color = "#33544c") +         
+  labs(
+    title = "Indeks Kebahagiaan Berdasarkan Rank 2021",
+    subtitle = "Diurutkan sesuai Abjad (A-Z)",
+    x = "Provinsi",
+    y = "Rank Kebahagiaan 2021"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1, size = 8),
+    axis.title = element_text(face = "bold")
+  )
+```
+
+Grafik garis di atas menggambarkan *Peringkat (Rank) Indeks Kebahagiaan Provinsi di Indonesia tahun 2021. Dari grafik tersebut terlihat adanya **perbedaan yang cukup mencolok* antara provinsi dengan peringkat tinggi dan rendah di sepanjang data.
+
+Garis yang *berada di posisi bawah, seperti pada provinsi **Kalimantan Timur, Maluku, dan Maluku Utara, menunjukkan bahwa ketiga provinsi tersebut berhasil mencapai **peringkat kebahagiaan terbaik* di tahun 2021. Sebaliknya, *kenaikan garis yang tajam ke arah atas* pada provinsi *Banten, Bengkulu, dan Papua* menandakan bahwa provinsi-provinsi tersebut berada di *peringkat terendah*, yang berarti tingkat kebahagiaan masyarakatnya relatif lebih rendah dibandingkan wilayah lain.
+
+Secara umum, grafik ini menegaskan adanya *kesenjangan yang nyata* antara provinsi dengan tingkat kebahagiaan tertinggi dan terendah di Indonesia pada tahun 2021.
+
+
+```{r combined_line_plots, echo=FALSE, message=FALSE, warning=FALSE, fig.width=14, fig.height=6}
+library(patchwork) 
+#l2017 = Line data Rank 2017
+l2017 <- ggplot(data = data_kebahagiaan, mapping = aes(x = Provinsi, y = `Rank 2017`, group = 1)) + 
+  
+  geom_line(color = "#c0c4b4", size = 1) + 
+  geom_point(color = "#33544c", size = 3) + 
+  labs(
+    title = "Indeks Kebahagiaan Berdasarkan Rank 2017",
+    x = "", 
+    y = "Rank (Peringkat)"
+  ) +
+  
+  theme_minimal() + 
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, size = 8), 
+        axis.text.y = element_blank()) 
+
+
+#l2021 = Line data Rank 2021
+l2021 <- ggplot(data = data_kebahagiaan, mapping = aes(x = Provinsi, y = `Rank 2021`, group = 1)) +
+  geom_line(color = "#c0c4b4", size = 1) +
+  geom_point(color = "#33544c", size = 3) +
+  labs(
+    title = "Fluktuasi Rank Kebahagiaan 2021",
+    x = "Provinsi",
+    y = "" 
+  ) +
+  
+  theme_minimal() + 
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, size = 8))
+
+
+l2017 + l2021
+```
+
+2 Grafik garis diatas menunjukkan sebuah *perbedaan* antara *Peringkat (Rank) tahun 2017* dengan *Peringkat (Rank) tahun 2021. hasil kesimpulan akan dijelaskan pada *Kesimpulan.
+
+# 2. Kesimpulan
+
+Berdasarkan hasil visualisasi data **“Indeks Kebahagiaan Menurut Provinsi”** yang disajikan melalui grafik titik (geom_point()), grafik batang (geom_bar()), dan grafik garis (geom_line()), dapat disimpulkan bahwa terdapat *perubahan signifikan pada peringkat kebahagiaan antarprovinsi* antara tahun 2017 dan 2021.
+
+Dari kedua grafik yang dibandingkan, terlihat bahwa beberapa provinsi seperti *Maluku* dan *Maluku Utara* mampu *mempertahankan posisi terbaiknya, menunjukkan tingkat kebahagiaan yang relatif stabil dan tinggi selama dua periode tersebut. Sebaliknya, terdapat provinsi yang mengalami **penurunan peringkat cukup tajam, salah satunya adalah **DI Yogyakarta, yang pada tahun 2017 termasuk dalam provinsi dengan peringkat kebahagiaan tinggi, namun pada tahun 2021 mengalami **penurunan signifikan*.
+
+Secara keseluruhan, perubahan ini mencerminkan bahwa *tingkat kebahagiaan di Indonesia bersifat dinamis*, dipengaruhi oleh berbagai faktor sosial, ekonomi, dan lingkungan yang berbeda di tiap provinsi dari waktu ke waktu.
+
+
+Melalui penerapan fungsi ggplot2 serta beberapa fungsi pendukung lainnya, data yang awalnya berbentuk tabel dapat diubah menjadi *visualisasi yang lebih menarik, informatif, dan mudah dipahami*. Berbagai bentuk grafik seperti titik, batang, maupun garis dapat dibuat dengan mudah menggunakan ggplot2, sehingga proses analisis data menjadi lebih efektif dan menarik secara visual.
+
+Demikianlah hasil dari tugas yang telah saya kerjakan. *Terima kasih atas perhatian dan waktunya*, dan saya mohon maaf apabila masih terdapat kekurangan atau bagian yang kurang jelas dalam penjelasan ini.
